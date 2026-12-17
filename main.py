@@ -36,6 +36,12 @@ def build_line(visit: dict) -> str:
 
 def validate(line: str) -> None:
     """Enforce the gate: one line, 1-180 characters, not only whitespace."""
+    if VISIT["visit_number"] < 1 or VISIT["stare_seconds"] <= 0:
+        raise ValueError("visit number and stare time must be positive")
+    if VISIT["pickles"] < 0 or VISIT["yogurts"] < 0 or VISIT["snacks_taken"] < 0:
+        raise ValueError("fridge counts must not be negative")
+    if not line.startswith(VISIT["time"] + ","):
+        raise ValueError("the report must open with the visit time")
     if not line.strip():
         raise ValueError("entry must not be only whitespace")
     if "\n" in line or "\r" in line:
